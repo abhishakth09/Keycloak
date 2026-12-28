@@ -29,8 +29,8 @@ resource "kind_cluster" "default" {
       ]
 
       extra_port_mappings {
-        container_port = 80
-        host_port      = 80
+        container_port = 30080
+        host_port      = 8080
         protocol       = "TCP"
       }
     }
@@ -132,6 +132,16 @@ resource "helm_release" "keycloak" {
   set {
     name  = "production"
     value = "false"
+  }
+  
+  set {
+    name  = "service.type"
+    value = "NodePort"
+  }
+
+  set {
+    name  = "service.nodePorts.http"
+    value = "30080"
   }
 
   set {
